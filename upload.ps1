@@ -63,8 +63,8 @@ foreach ($p in $Path) {
         Copy-Item -LiteralPath $item.FullName -Destination $dest
         $isNew = $true
     }
-    $alreadyStaged = (& git ls-files --error-unmatch $rel 2>$null)
-    if ($isNew -or -not $alreadyStaged) {
+    $tracked = (& git ls-files -- $rel)
+    if ($isNew -or -not $tracked) {
         if (-not $added.Contains($rel)) { $added.Add($rel) }
     }
 
